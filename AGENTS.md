@@ -43,7 +43,7 @@ For quarterly itch jam discovery, candidate review, or ongoing jam count updates
 ## Secrets and side effects
 
 - `.env` is kept **outside** the repo (`../.env`; see `envDir` in `vite.config.js` and the `--env-file=../.env` scripts) on purpose, so agents cannot read it. Leave it unread. Take the variable names from `.example.env` or from the code.
-- The Wrangler configs point at the **production** D1 database. These commands change live data, so ask before running them: `worker:deploy*`, `wrangler deploy --config worker/detail/wrangler.toml` (the detail worker has no npm deploy script), `worker:d1:migrate`, `worker:dev-detail` (it runs `--remote`), `npm run wipe`, `npm run local`, and `npm run detail`.
+- The Wrangler configs point at the **production** D1 database. These commands change live data, so ask before running them: `worker:deploy*` (each worker has its own script; a bare `wrangler deploy` always deploys the API worker from the root `wrangler.toml`), `worker:d1:migrate`, `worker:dev-detail` (it runs `--remote`), `npm run wipe`, `npm run local`, and `npm run detail`.
 - For safe local work, use `npm run dev` (the frontend, calling the deployed API unless `VITE_API_BASE_URL` is set) and `npm run worker:d1:migrate:local` with `npm run worker:dev`.
 - Safe ways to test the detail scrape:
   - Local script: `DETAIL_DRY_RUN=true DETAIL_MAX_ITEMS=10 npm run detail` reads prod D1 and writes nothing.
